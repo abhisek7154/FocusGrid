@@ -42,9 +42,9 @@ export default function MatrixWidget({
 
   const compactCardClass = hasCustomBackground
     ? highContrastGlass
-      ? `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-white/85 bg-white/78 p-3 text-left shadow-lg backdrop-blur-xl transition hover:scale-[1.01]`
-      : `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-white/50 bg-white/20 p-3 text-left shadow-lg backdrop-blur-xl transition hover:scale-[1.01]`
-    : `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-gray-200 bg-white/85 p-3 text-left shadow-sm backdrop-blur-xl transition hover:scale-[1.01]`;
+      ? `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-white/85 bg-white/78 p-3 text-left shadow-lg backdrop-blur-xl transition-[opacity,transform] duration-220 ease-out hover:scale-[1.01]`
+      : `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-white/50 bg-white/20 p-3 text-left shadow-lg backdrop-blur-xl transition-[opacity,transform] duration-220 ease-out hover:scale-[1.01]`
+    : `fixed ${widgetAnchorClass} z-30 w-56 rounded-2xl border border-gray-200 bg-white/85 p-3 text-left shadow-sm backdrop-blur-xl transition-[opacity,transform] duration-220 ease-out hover:scale-[1.01]`;
 
   const compactTitleClass =
     hasCustomBackground && !highContrastGlass ? "text-sm font-semibold text-white" : "text-sm font-semibold text-gray-900";
@@ -80,7 +80,13 @@ export default function MatrixWidget({
   return (
     <>
       {/* Compact floating trigger in the top-left corner. */}
-      <button type="button" onClick={() => setIsExpanded(true)} className={compactCardClass}>
+      <button
+        type="button"
+        onClick={() => setIsExpanded(true)}
+        className={`${compactCardClass} ${
+          isExpanded ? "pointer-events-none opacity-0 scale-95" : "opacity-100 scale-100"
+        }`}
+      >
         <div className="flex items-center justify-between gap-2">
           <p className={compactTitleClass}>Eisenhower Matrix</p>
           <span className={compactMetaClass}>{previewCount}</span>
@@ -101,7 +107,7 @@ export default function MatrixWidget({
       {/* Expanded panel overlays the page and closes on outside click. */}
       <div
         onClick={() => setIsExpanded(false)}
-        className={`fixed inset-0 z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 transition-opacity duration-220 ease-out ${
           isExpanded ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -109,7 +115,7 @@ export default function MatrixWidget({
 
         <section
           onClick={(event) => event.stopPropagation()}
-          className={`absolute ${widgetAnchorClass} origin-top-left transition-all duration-300 ${
+          className={`absolute ${widgetAnchorClass} origin-top-left transition-[transform,opacity] duration-220 ease-out will-change-transform ${
             isExpanded ? "translate-y-0 scale-100 opacity-100" : "-translate-y-2 scale-95 opacity-0"
           } ${panelClass}`}
         >

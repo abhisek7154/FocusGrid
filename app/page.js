@@ -157,6 +157,7 @@ export default function HomePage() {
   const [hasLoadedSettings, setHasLoadedSettings] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [highContrastGlass, setHighContrastGlass] = useState(false);
+  const [settingsGearSpinTick, setSettingsGearSpinTick] = useState(0);
 
   useEffect(() => {
     const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
@@ -292,8 +293,8 @@ export default function HomePage() {
   const pageBackgroundStyle = hasCustomBackground
     ? {
         backgroundImage: `url(${appSettings.backgroundUrl})`,
-        // Keep original aspect ratio without zoom/crop so backgrounds stay visually faithful.
-        backgroundSize: "contain",
+        // Fill the full viewport while preserving aspect ratio (no stretching/distortion).
+        backgroundSize: "cover",
         backgroundPosition: "center center",
         backgroundRepeat: "no-repeat"
       }
@@ -326,7 +327,7 @@ export default function HomePage() {
 
   // UI polish: replace plain boxed settings icon with a bold colorful circular action button.
   const settingsButtonClass =
-    "rounded-full bg-gradient-to-br from-fuchsia-500 via-blue-500 to-emerald-500 p-2.5 text-white shadow-sm ring-1 ring-white/45 transition hover:brightness-110";
+    "rounded-full bg-gradient-to-br from-fuchsia-500 via-blue-500 to-emerald-500 p-2.5 text-white shadow-sm ring-1 ring-white/45 transition hover:brightness-110 active:scale-95";
   const floatingCardClass = useGlassUi
     ? highContrastGlass
       ? "rounded-2xl border border-white/85 bg-white/78 px-3 py-2 shadow-lg backdrop-blur-xl"
@@ -376,24 +377,28 @@ export default function HomePage() {
         <div className="fixed right-4 top-1/2 z-30 flex -translate-y-1/2 flex-col gap-3">
           <button
             type="button"
-            onClick={() => setIsSettingsOpen(true)}
+            onClick={() => {
+              setSettingsGearSpinTick((previousTick) => previousTick + 1);
+              setIsSettingsOpen(true);
+            }}
             aria-label="Open Settings"
             className={settingsButtonClass}
           >
             <svg
+              key={settingsGearSpinTick}
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.3"
-              className="h-5 w-5"
+              strokeWidth="2"
+              className={`h-5 w-5 ${settingsGearSpinTick > 0 ? "gear-click-spin" : ""}`}
             >
+              <circle cx="12" cy="12" r="3" />
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M10.325 4.317a1 1 0 011.35-.936l.86.344a1 1 0 00.93-.094l.768-.513a1 1 0 011.31.13l1.152 1.152a1 1 0 01.13 1.31l-.513.768a1 1 0 00-.094.93l.344.86a1 1 0 01-.936 1.35h-1.086a1 1 0 00-.95.684l-.256.768a1 1 0 00.208 1.012l.768.768a1 1 0 010 1.414l-.768.768a1 1 0 00-.208 1.012l.256.768a1 1 0 00.95.684h1.086a1 1 0 01.936 1.35l-.344.86a1 1 0 00.094.93l.513.768a1 1 0 01-.13 1.31l-1.152 1.152a1 1 0 01-1.31.13l-.768-.513a1 1 0 00-.93-.094l-.86.344a1 1 0 01-1.35-.936v-1.086a1 1 0 00-.684-.95l-.768-.256a1 1 0 00-1.012.208l-.768.768a1 1 0 01-1.414 0l-.768-.768a1 1 0 00-1.012-.208l-.768.256a1 1 0 00-.684.95v1.086a1 1 0 01-1.35.936l-.86-.344a1 1 0 00-.93.094l-.768.513a1 1 0 01-1.31-.13L2.6 19.4a1 1 0 01-.13-1.31l.513-.768a1 1 0 00.094-.93l-.344-.86a1 1 0 01.936-1.35h1.086a1 1 0 00.95-.684l.256-.768a1 1 0 00-.208-1.012l-.768-.768a1 1 0 010-1.414l.768-.768a1 1 0 00.208-1.012l-.256-.768a1 1 0 00-.95-.684H3.67a1 1 0 01-.936-1.35l.344-.86a1 1 0 00-.094-.93l-.513-.768a1 1 0 01.13-1.31L3.752 2.9a1 1 0 011.31-.13l.768.513a1 1 0 00.93.094l.86-.344a1 1 0 011.35.936v1.086a1 1 0 00.684.95l.768.256a1 1 0 001.012-.208l.768-.768z"
+                d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.1a1.65 1.65 0 001-.95V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.1a1.65 1.65 0 00.95 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"
               />
-              <circle cx="12" cy="12" r="3.25" />
             </svg>
           </button>
         </div>

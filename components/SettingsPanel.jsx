@@ -75,9 +75,8 @@ const loadImageFromDataUrl = (dataUrl) =>
     image.src = dataUrl;
   });
 
-// Compresses uploaded images so localStorage does not exceed browser quota.
-const compressBackgroundImage = async (file) => {
-  const originalDataUrl = await readFileAsDataUrl(file);
+// Compresses uploaded still images when needed so localStorage does not exceed browser quota.
+const compressBackgroundImage = async (originalDataUrl) => {
   const sourceImage = await loadImageFromDataUrl(originalDataUrl);
 
   const canvas = document.createElement("canvas");
@@ -151,9 +150,20 @@ export default function SettingsPanel({
     if (!selectedFile) return;
 
     try {
-      // Uploading image switches UI into glass mode through app-level background state.
-      const compressedDataUrl = await compressBackgroundImage(selectedFile);
-      onUpdateSettings({ backgroundUrl: compressedDataUrl });
+      const originalDataUrl = await readFileAsDataUrl(selectedFile);
+
+      // Keep GIFs as-is so animation and original quality are preserved.
+      if (selectedFile.type === "image/gif") {
+        onUpdateSettings({ backgroundUrl: originalDataUrl });
+      } else if (originalDataUrl.length <= TARGET_BACKGROUND_DATA_URL_LENGTH) {
+        // Keep original file if it already fits storage budget.
+        onUpdateSettings({ backgroundUrl: originalDataUrl });
+      } else {
+        // Only large still images are compressed as a storage fallback.
+        const compressedDataUrl = await compressBackgroundImage(originalDataUrl);
+        onUpdateSettings({ backgroundUrl: compressedDataUrl });
+      }
+
       setBackgroundUrlInput("");
       setBackgroundError("");
     } catch {

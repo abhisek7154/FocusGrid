@@ -41,9 +41,9 @@ export default function LofiPlayer({ useGlass = false, glassContrast = "normal" 
 
   const playButtonClass = useGlass
     ? isStrongGlass
-      ? "rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700"
-      : "rounded-md bg-sky-300 px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-sky-200"
-    : "rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700";
+      ? "rounded-full bg-blue-600 p-2 text-white transition hover:bg-blue-700"
+      : "rounded-full bg-sky-300 p-2 text-slate-900 transition hover:bg-sky-200"
+    : "rounded-full bg-blue-600 p-2 text-white transition hover:bg-blue-700";
 
   const iconButtonClass = useGlass
     ? isStrongGlass
@@ -276,8 +276,30 @@ export default function LofiPlayer({ useGlass = false, glassContrast = "normal" 
 
         <div className="flex min-w-[280px] flex-1 flex-col items-center justify-center">
           <div className="flex items-center">
-            <button type="button" onClick={togglePlayPause} className={playButtonClass}>
-              {isPlaying ? "Pause" : "Play"}
+            <button
+              type="button"
+              onClick={togglePlayPause}
+              className={playButtonClass}
+              aria-label={isPlaying ? "Pause lofi stream" : "Play lofi stream"}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                {isPlaying ? (
+                  <>
+                    <path d="M8 6v12" strokeLinecap="round" />
+                    <path d="M16 6v12" strokeLinecap="round" />
+                  </>
+                ) : (
+                  <path d="M8 6l10 6-10 6z" fill="currentColor" stroke="none" />
+                )}
+              </svg>
             </button>
           </div>
 

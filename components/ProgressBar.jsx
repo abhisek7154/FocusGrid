@@ -8,9 +8,9 @@ export default function ProgressBar({
   const isStrongGlass = glassContrast === "strong";
   const cardClass = useGlass
     ? isStrongGlass
-      ? "rounded-lg border border-white/85 bg-white/74 p-4 shadow-sm backdrop-blur-md"
-      : "rounded-lg border border-white/45 bg-white/24 p-4 shadow-sm backdrop-blur-md"
-    : "rounded-lg border border-gray-200 bg-white p-4 shadow-sm";
+      ? "rounded-2xl border border-white/55 bg-white/52 px-4 py-3 shadow-[0_8px_26px_rgba(15,23,42,0.18)] backdrop-blur-xl"
+      : "rounded-2xl border border-white/30 bg-white/[0.14] px-4 py-3 shadow-[0_8px_26px_rgba(2,8,25,0.22)] backdrop-blur-xl"
+    : "rounded-2xl border border-gray-200/90 bg-white/95 px-4 py-3 shadow-sm";
 
   const titleClass = useGlass
     ? isStrongGlass
@@ -24,12 +24,12 @@ export default function ProgressBar({
     : "mt-1 text-xs text-gray-600";
   const trackClass = useGlass
     ? isStrongGlass
-      ? "mt-3 h-2 w-full overflow-hidden rounded-full bg-white/65"
-      : "mt-3 h-2 w-full overflow-hidden rounded-full bg-white/35"
-    : "mt-3 h-2 w-full overflow-hidden rounded-full bg-gray-200";
+      ? "mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/42"
+      : "mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/24"
+    : "mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-gray-200";
   const fillClass = useGlass
-    ? "h-full rounded-full bg-gradient-to-r from-sky-200 via-cyan-200 to-emerald-200 transition-all duration-300"
-    : "h-full rounded-full bg-blue-600 transition-all duration-300";
+    ? "h-full rounded-full bg-gradient-to-r from-sky-200/95 via-cyan-200/95 to-emerald-200/95 transition-[width] duration-500 ease-out"
+    : "h-full rounded-full bg-blue-600 transition-[width] duration-500 ease-out";
 
   return (
     <section className={cardClass}>

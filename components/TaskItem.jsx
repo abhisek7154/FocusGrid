@@ -2,9 +2,9 @@ export default function TaskItem({ task, onToggle, useGlass = false, glassContra
   const isStrongGlass = glassContrast === "strong";
   const rowClass = useGlass
     ? isStrongGlass
-      ? "flex items-center gap-2 rounded-md border border-white/90 bg-white/78 px-2 py-1.5 backdrop-blur-md"
-      : "flex items-center gap-2 rounded-md border border-white/45 bg-white/24 px-2 py-1.5 backdrop-blur-md"
-    : "flex items-center gap-2 rounded-md border border-gray-200 bg-white px-2 py-1.5";
+      ? "flex items-start gap-2 rounded-md border border-white/90 bg-white/78 px-2 py-1.5 backdrop-blur-md"
+      : "flex items-start gap-2 rounded-md border border-white/45 bg-white/24 px-2 py-1.5 backdrop-blur-md"
+    : "flex items-start gap-2 rounded-md border border-gray-200 bg-white px-2 py-1.5";
 
   const textClass = task.completed
     ? useGlass
@@ -20,9 +20,9 @@ export default function TaskItem({ task, onToggle, useGlass = false, glassContra
 
   const checkboxClass = useGlass
     ? isStrongGlass
-      ? "h-4 w-4 cursor-pointer rounded border-gray-400 bg-white text-blue-600 focus:ring-1 focus:ring-blue-500"
-      : "h-4 w-4 cursor-pointer rounded border-white/70 bg-white text-blue-600 focus:ring-1 focus:ring-white"
-    : "h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 focus:ring-1 focus:ring-blue-500";
+      ? "mt-0.5 h-5 w-5 cursor-pointer rounded border-gray-400 bg-white text-blue-600 focus:ring-1 focus:ring-blue-500"
+      : "mt-0.5 h-5 w-5 cursor-pointer rounded border-white/70 bg-white text-blue-600 focus:ring-1 focus:ring-white"
+    : "mt-0.5 h-5 w-5 cursor-pointer rounded border-gray-300 text-blue-600 focus:ring-1 focus:ring-blue-500";
 
   return (
     <li className={rowClass}>
@@ -32,7 +32,7 @@ export default function TaskItem({ task, onToggle, useGlass = false, glassContra
         onChange={onToggle}
         className={checkboxClass}
       />
-      <span className={`text-sm ${textClass}`}>{task.text}</span>
+      <span className={`break-words text-sm leading-snug ${textClass}`}>{task.text}</span>
     </li>
   );
 }

@@ -126,7 +126,8 @@ export default function SettingsPanel({
   settings,
   onUpdateSettings,
   useGlass = false,
-  glassContrast = "normal"
+  glassContrast = "normal",
+  className = ""
 }) {
   const [backgroundUrlInput, setBackgroundUrlInput] = useState("");
   const [backgroundError, setBackgroundError] = useState("");
@@ -192,9 +193,9 @@ export default function SettingsPanel({
   const isStrongGlass = glassContrast === "strong";
   const panelClass = useGlass
     ? isStrongGlass
-      ? "rounded-lg border border-white/90 bg-white/76 p-4 shadow-sm backdrop-blur-md"
-      : "rounded-lg border border-white/50 bg-white/25 p-4 shadow-sm backdrop-blur-md"
-    : "rounded-lg border border-gray-200 bg-white p-4 shadow-sm";
+      ? "w-full rounded-xl border border-white/90 bg-white/76 p-4 shadow-sm backdrop-blur-md md:shadow-md"
+      : "w-full rounded-xl border border-white/50 bg-white/25 p-4 shadow-sm backdrop-blur-md md:shadow-md"
+    : "w-full rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:shadow-md";
   const titleClass = useGlass
     ? isStrongGlass
       ? "text-sm font-semibold text-gray-900"
@@ -212,19 +213,19 @@ export default function SettingsPanel({
     : "text-xs font-semibold text-gray-800";
   const helperClass = useGlass
     ? isStrongGlass
-      ? "mt-1 text-[11px] text-gray-700"
-      : "mt-1 text-[11px] text-white/85"
-    : "mt-1 text-[11px] text-gray-500";
+      ? "mt-1 text-xs text-gray-700"
+      : "mt-1 text-xs text-white/85"
+    : "mt-1 text-xs text-gray-500";
   const labelClass = useGlass
     ? isStrongGlass
-      ? "mt-2 block text-[11px] font-semibold uppercase tracking-wide text-gray-700"
-      : "mt-2 block text-[11px] font-semibold uppercase tracking-wide text-white/90"
-    : "mt-2 block text-[11px] font-semibold uppercase tracking-wide text-gray-600";
+      ? "mt-2 block text-xs font-semibold uppercase tracking-wide text-gray-700"
+      : "mt-2 block text-xs font-semibold uppercase tracking-wide text-white/90"
+    : "mt-2 block text-xs font-semibold uppercase tracking-wide text-gray-600";
   const inputClass = useGlass
     ? isStrongGlass
-      ? "mt-1 h-8 w-full rounded-md border border-white/70 bg-white/38 px-2 text-sm text-gray-900 placeholder:text-gray-700 focus:outline-none focus:ring-1 focus:ring-white"
-      : "mt-1 h-8 w-full rounded-md border border-white/60 bg-white/30 px-2 text-sm text-white placeholder:text-white/80 focus:outline-none focus:ring-1 focus:ring-white"
-    : "mt-1 h-8 w-full rounded-md border border-gray-300 px-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500";
+      ? "mt-1 h-10 w-full rounded-md border border-white/70 bg-white/38 px-2 text-sm text-gray-900 placeholder:text-gray-700 focus:outline-none focus:ring-1 focus:ring-white md:text-base"
+      : "mt-1 h-10 w-full rounded-md border border-white/60 bg-white/30 px-2 text-sm text-white placeholder:text-white/80 focus:outline-none focus:ring-1 focus:ring-white md:text-base"
+    : "mt-1 h-10 w-full rounded-md border border-gray-300 px-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 md:text-base";
   const neutralSurfaceClass = useGlass
     ? isStrongGlass
       ? "mt-2 flex items-center justify-between rounded-md border border-white/70 bg-white/38 px-2 py-1.5 text-xs font-semibold text-gray-900"
@@ -232,14 +233,14 @@ export default function SettingsPanel({
     : "mt-2 flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-2 py-1.5 text-xs font-semibold text-gray-700";
   const primaryButtonClass = useGlass
     ? isStrongGlass
-      ? "rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700"
-      : "rounded-md bg-sky-300 px-3 py-1.5 text-xs font-semibold text-slate-900 transition hover:bg-sky-200"
-    : "rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700";
+      ? "h-10 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+      : "h-10 rounded-md bg-sky-300 px-3 py-1.5 text-sm font-semibold text-slate-900 transition hover:bg-sky-200"
+    : "h-10 rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-blue-700";
   const neutralButtonClass = useGlass
     ? isStrongGlass
-      ? "rounded-md border border-white/70 bg-white/38 px-3 py-1.5 text-xs font-semibold text-gray-900 transition hover:bg-white/50"
-      : "rounded-md border border-white/60 bg-white/30 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/40"
-    : "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-100";
+      ? "h-10 rounded-md border border-white/70 bg-white/38 px-3 py-1.5 text-sm font-semibold text-gray-900 transition hover:bg-white/50"
+      : "h-10 rounded-md border border-white/60 bg-white/30 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-white/40"
+    : "h-10 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-100";
   const sliderClass = useGlass
     ? isStrongGlass
       ? "mt-1 w-full accent-blue-600"
@@ -252,7 +253,7 @@ export default function SettingsPanel({
     : "mt-1 block w-full text-xs text-gray-600 file:mr-2 file:rounded-md file:border file:border-gray-300 file:bg-gray-50 file:px-2 file:py-1 file:text-xs file:font-semibold file:text-gray-700 hover:file:bg-gray-100";
 
   return (
-    <section className={panelClass}>
+    <section className={`${panelClass} ${className}`}>
       <h2 className={titleClass}>Settings</h2>
 
       <div className="mt-3 space-y-3">
@@ -298,7 +299,7 @@ export default function SettingsPanel({
         <div className={blockClass}>
           <h3 className={blockTitleClass}>Timer Durations</h3>
 
-          <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
             <label className={labelClass}>
               Focus (min)
               <input

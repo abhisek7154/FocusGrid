@@ -272,6 +272,13 @@ export default function HomePage() {
     });
   };
 
+  const clearQuadrantTasks = (quadrantId) => {
+    setTasksByQuadrant((previousTasks) => ({
+      ...previousTasks,
+      [quadrantId]: []
+    }));
+  };
+
   const totalTasks = useMemo(
     () => Object.values(tasksByQuadrant).reduce((sum, quadrantTasks) => sum + quadrantTasks.length, 0),
     [tasksByQuadrant]
@@ -327,7 +334,7 @@ export default function HomePage() {
 
   // UI polish: replace plain boxed settings icon with a bold colorful circular action button.
   const settingsButtonClass =
-    "rounded-full bg-gradient-to-br from-fuchsia-500 via-blue-500 to-emerald-500 p-2.5 text-white shadow-sm ring-1 ring-white/45 transition hover:brightness-110 active:scale-95";
+    "h-10 w-10 rounded-full bg-gradient-to-br from-fuchsia-500 via-blue-500 to-emerald-500 text-white shadow-sm ring-1 ring-white/45 transition hover:brightness-110 active:scale-95 md:shadow-md";
   const floatingCardClass = useGlassUi
     ? highContrastGlass
       ? "rounded-2xl border border-white/85 bg-white/78 px-3 py-2 shadow-lg backdrop-blur-xl"
@@ -337,19 +344,21 @@ export default function HomePage() {
   return (
     <main
       style={pageBackgroundStyle}
-      className={`relative min-h-screen ${hasCustomBackground ? "bg-gray-900" : "bg-gray-50"}`}
+      className={`relative min-h-screen max-w-full overflow-x-hidden ${
+        hasCustomBackground ? "bg-gray-900" : "bg-gray-50"
+      }`}
     >
       {/* Layout-only update: components are repositioned to match the reference zones. */}
-      <div className="relative z-10 min-h-screen">
-        <div className="fixed left-4 top-4 z-30 w-56">
+      <div className="relative z-10 flex min-h-screen max-w-full flex-col gap-3 overflow-x-hidden px-3 sm:px-4 md:flex-row md:flex-wrap md:gap-6 md:px-6">
+        <div className="z-30 w-full max-w-full md:fixed md:left-4 md:top-4 md:w-56">
           <div className={floatingCardClass}>
-            <h1 className="bg-gradient-to-r from-fuchsia-500 via-blue-500 to-emerald-500 bg-clip-text text-4xl font-black tracking-tight text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+            <h1 className="bg-gradient-to-r from-fuchsia-500 via-blue-500 to-emerald-500 bg-clip-text text-3xl font-black tracking-tight text-transparent drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] md:text-4xl">
               FocusGrid
             </h1>
           </div>
         </div>
 
-        <div className="fixed left-1/2 top-4 z-20 w-[min(42rem,calc(100vw-9rem))] -translate-x-1/2">
+        <div className="z-20 w-full max-w-full md:fixed md:left-1/2 md:top-4 md:w-[min(42rem,calc(100vw-9rem))] md:-translate-x-1/2">
           <ProgressBar
             completedTasks={completedTasks}
             totalTasks={totalTasks}
@@ -359,8 +368,8 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center px-4 pb-32 pt-24">
-          <div className="pointer-events-auto w-full max-w-md">
+        <div className="z-20 flex w-full items-center justify-center px-0 md:pointer-events-none md:fixed md:inset-0 md:px-4 md:pb-32 md:pt-24">
+          <div className="w-full max-w-md md:pointer-events-auto">
             <PomodoroTimer
               focusMinutes={appSettings.focusMinutes}
               breakMinutes={appSettings.breakMinutes}
@@ -374,7 +383,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="fixed right-4 top-1/2 z-30 flex -translate-y-1/2 flex-col gap-3">
+        <div className="z-30 flex w-full justify-end md:fixed md:right-4 md:top-1/2 md:w-auto md:-translate-y-1/2 md:flex-col md:gap-3">
           <button
             type="button"
             onClick={() => {
@@ -391,7 +400,7 @@ export default function HomePage() {
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className={`h-5 w-5 ${settingsGearSpinTick > 0 ? "gear-click-spin" : ""}`}
+              className={`mx-auto h-5 w-5 ${settingsGearSpinTick > 0 ? "gear-click-spin" : ""}`}
             >
               <circle cx="12" cy="12" r="3" />
               <path
@@ -403,7 +412,7 @@ export default function HomePage() {
           </button>
         </div>
 
-        <div className="fixed bottom-0 left-0 right-0 z-30 px-2 pb-2">
+        <div className="z-30 w-full max-w-full md:fixed md:bottom-0 md:left-0 md:right-0 md:px-2 md:pb-2">
           <LofiPlayer
             useGlass={useGlassUi}
             glassContrast={highContrastGlass ? "strong" : "normal"}
@@ -417,20 +426,24 @@ export default function HomePage() {
         onAddTask={addTask}
         onToggleTask={toggleTask}
         onClearAllTasks={clearAllTasks}
+        onClearQuadrantTasks={clearQuadrantTasks}
         totalTasks={totalTasks}
         completedTasks={completedTasks}
         hasCustomBackground={hasCustomBackground}
         highContrastGlass={highContrastGlass}
-        anchorClass="left-4 top-24"
+        anchorClass="md:left-4 md:top-24"
       />
 
       {isSettingsOpen ? (
         <div
-          className="fixed inset-0 z-40 flex items-start justify-end bg-black/15 p-3 sm:p-4"
+          className="fixed inset-0 z-40 flex items-end justify-center bg-black/20 p-0 md:items-start md:justify-end md:p-4"
           onClick={() => setIsSettingsOpen(false)}
         >
-          <div className="w-full max-w-sm" onClick={(event) => event.stopPropagation()}>
-            <div className="mb-2 flex justify-end">
+          <div
+            className="fixed bottom-0 left-0 right-0 w-full md:relative md:bottom-auto md:left-auto md:right-auto md:max-w-sm"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mb-2 flex justify-end px-3 pt-3 md:px-0 md:pt-0">
               <button
                 type="button"
                 aria-label="Close Settings"
@@ -438,9 +451,9 @@ export default function HomePage() {
                 className={
                   useGlassUi
                     ? highContrastGlass
-                      ? "rounded-md border border-white/90 bg-white/85 px-2 py-1 text-sm text-gray-900 hover:bg-white"
-                      : "rounded-md border border-white/55 bg-white/30 px-2 py-1 text-sm text-white hover:bg-white/40"
-                    : "rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-700 hover:bg-gray-100"
+                      ? "h-10 rounded-xl border border-white/90 bg-white/85 px-3 py-1 text-sm text-gray-900 shadow-sm transition hover:bg-white md:shadow-md"
+                      : "h-10 rounded-xl border border-white/55 bg-white/30 px-3 py-1 text-sm text-white shadow-sm transition hover:bg-white/40 md:shadow-md"
+                    : "h-10 rounded-xl border border-gray-300 bg-white px-3 py-1 text-sm text-gray-700 shadow-sm transition hover:bg-gray-100 md:shadow-md"
                 }
               >
                 Close
@@ -451,6 +464,7 @@ export default function HomePage() {
               onUpdateSettings={updateSettings}
               useGlass={useGlassUi}
               glassContrast={highContrastGlass ? "strong" : "normal"}
+              className="max-h-[80vh] overflow-y-auto rounded-t-xl md:rounded-xl"
             />
           </div>
         </div>

@@ -204,11 +204,11 @@ export default function PomodoroTimer({
 
   const modeSelectorClass = useGlass
     ? isStrongGlass
-      ? "inline-flex items-center gap-1 rounded-2xl border border-white/85 bg-white/60 p-1 backdrop-blur-md"
-      : "inline-flex items-center gap-1 rounded-2xl border border-white/35 bg-black/20 p-1 backdrop-blur-md"
-    : "inline-flex items-center gap-1 rounded-2xl border border-gray-200 bg-white/90 p-1";
+      ? "flex w-full max-w-md flex-wrap items-center justify-center gap-1 rounded-xl border border-white/85 bg-white/60 p-1 backdrop-blur-md"
+      : "flex w-full max-w-md flex-wrap items-center justify-center gap-1 rounded-xl border border-white/35 bg-black/20 p-1 backdrop-blur-md"
+    : "flex w-full max-w-md flex-wrap items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white/90 p-1";
 
-  const modeButtonBase = "rounded-xl px-5 py-2 text-sm font-semibold transition";
+  const modeButtonBase = "h-10 rounded-xl px-3 py-1 text-xs font-semibold transition md:px-5 md:text-sm";
   const getModeButtonClass = (targetMode) => {
     if (targetMode === mode) {
       return useGlass
@@ -227,24 +227,24 @@ export default function PomodoroTimer({
 
   const timerTextClass = useGlass
     ? isStrongGlass
-      ? "text-[clamp(5rem,12vw,8rem)] font-black tracking-tight text-gray-900 drop-shadow-[0_2px_16px_rgba(255,255,255,0.5)]"
-      : "text-[clamp(5rem,12vw,8rem)] font-black tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)]"
-    : "text-[clamp(5rem,12vw,8rem)] font-black tracking-tight text-gray-900";
+      ? "text-3xl font-black tracking-tight text-gray-900 drop-shadow-[0_2px_16px_rgba(255,255,255,0.5)] md:text-5xl"
+      : "text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)] md:text-5xl"
+    : "text-3xl font-black tracking-tight text-gray-900 md:text-5xl";
 
   const primaryButtonClass = useGlass
     ? isStrongGlass
-      ? "rounded-xl border border-white/85 bg-white/80 px-8 py-2 text-2xl font-semibold text-gray-900 shadow-sm backdrop-blur-md transition hover:bg-white"
-      : "rounded-xl border border-white/45 bg-white/22 px-8 py-2 text-2xl font-semibold text-white backdrop-blur-md transition hover:bg-white/30"
-    : "rounded-xl border border-gray-300 bg-white px-8 py-2 text-2xl font-semibold text-gray-900 shadow-sm transition hover:bg-gray-100";
+      ? "h-10 rounded-xl border border-white/85 bg-white/80 px-6 py-1 text-base font-semibold text-gray-900 shadow-sm backdrop-blur-md transition hover:bg-white md:px-8 md:text-xl"
+      : "h-10 rounded-xl border border-white/45 bg-white/22 px-6 py-1 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/30 md:px-8 md:text-xl"
+    : "h-10 rounded-xl border border-gray-300 bg-white px-6 py-1 text-base font-semibold text-gray-900 shadow-sm transition hover:bg-gray-100 md:px-8 md:text-xl";
 
   const secondaryButtonClass = useGlass
     ? isStrongGlass
-      ? "rounded-xl border border-white/85 bg-white/55 px-8 py-2 text-2xl font-semibold text-gray-900 backdrop-blur-md transition hover:bg-white/75"
-      : "rounded-xl border border-white/45 bg-white/14 px-8 py-2 text-2xl font-semibold text-white backdrop-blur-md transition hover:bg-white/22"
-    : "rounded-xl border border-gray-300 bg-white px-8 py-2 text-2xl font-semibold text-gray-900 shadow-sm transition hover:bg-gray-100";
+      ? "h-10 rounded-xl border border-white/85 bg-white/55 px-6 py-1 text-base font-semibold text-gray-900 backdrop-blur-md transition hover:bg-white/75 md:px-8 md:text-xl"
+      : "h-10 rounded-xl border border-white/45 bg-white/14 px-6 py-1 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/22 md:px-8 md:text-xl"
+    : "h-10 rounded-xl border border-gray-300 bg-white px-6 py-1 text-base font-semibold text-gray-900 shadow-sm transition hover:bg-gray-100 md:px-8 md:text-xl";
 
   return (
-    <section className="flex w-full flex-col items-center text-center">
+    <section className="flex w-full flex-col items-center justify-center text-center">
       {/* Minimal floating mode selector, no outer card container. */}
       <div className={modeSelectorClass}>
         <button type="button" onClick={() => changeMode("focus")} className={getModeButtonClass("focus")}>
@@ -270,7 +270,7 @@ export default function PomodoroTimer({
         <span className={timerTextClass}>{displayTime}</span>
       </div>
 
-      <div className="mt-3 flex items-center gap-3">
+      <div className="mt-3 flex w-full flex-col items-center gap-2 sm:flex-row sm:justify-center">
         <button type="button" onClick={startTimer} className={primaryButtonClass}>
           Start
         </button>
